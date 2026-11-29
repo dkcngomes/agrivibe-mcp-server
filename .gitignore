@@ -36,3 +36,6 @@ htmlcov/
 .idea/
 *.swp
 .DS_Store
+
+# Deployment Docker 
+compose.yaml
