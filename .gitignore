@@ -37,5 +37,3 @@ htmlcov/
 *.swp
 .DS_Store
 
-# Deployment Docker 
-compose.yaml

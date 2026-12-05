@@ -1,0 +1,9 @@
+services:
+  fieldsat:
+    build: .
+    image: fieldsat:local
+    ports:
+      - "8001:8001"
+    environment:
+      AGRIVIBE_MCP_DEMO: "1"
+    restart: unless-stopped
