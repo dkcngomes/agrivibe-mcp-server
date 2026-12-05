@@ -1,3 +1,4 @@
+# DEPRICATED: This file is no longer used in the CI/CD pipeline. It is kept for reference only.
 services:
   fieldsat:
     build: .
