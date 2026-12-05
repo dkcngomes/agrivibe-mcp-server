@@ -1,4 +1,4 @@
-name: FieldSat
+name: FieldSat MCP
 
 on:
   pull_request:
