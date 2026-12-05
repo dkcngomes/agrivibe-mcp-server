@@ -2,7 +2,7 @@
 # Maintained By : D.K.C.N Gomes
 # Year : 2026
 
-name: CI
+name: Container build macp server
 
 on:
   pull_request:
