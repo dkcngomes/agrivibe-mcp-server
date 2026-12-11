@@ -7,11 +7,14 @@
 uv run uvicorn fieldsat.asgi:app --port 8001
 """
 
-from dotenv import find_dotenv, load_dotenv
+from pathlib import Path
+
+from dotenv import load_dotenv
 
 from fieldsat.runtime import create_live_server
 
-# Read .env from the working directory when there is one. Platform variables win.
-load_dotenv(find_dotenv(usecwd=True))
+# Read the shared .env at the AgriVibe root. Platform variables win.
+root_env = Path(__file__).resolve().parents[3] / ".env"
+load_dotenv(root_env)
 
 app = create_live_server().http_app(stateless_http=True, json_response=True)

@@ -8,8 +8,9 @@ import argparse
 import logging
 import os
 import sys
+from pathlib import Path
 
-from dotenv import find_dotenv, load_dotenv
+from dotenv import load_dotenv
 
 from fieldsat.runtime import create_demo_server, create_live_server
 
@@ -34,9 +35,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def main(argv: list[str] | None = None) -> None:
-    # Read .env from the working directory. Variables already set in the environment win.
+    # Read the shared .env at the AgriVibe root. Existing environment variables win.
     # Load before parse_args: the --demo default reads AGRIVIBE_MCP_DEMO.
-    load_dotenv(find_dotenv(usecwd=True))
+    root_env = Path(__file__).resolve().parents[3] / ".env"
+    load_dotenv(root_env)
     args = parse_args(argv)
     # Logs go to stderr. With stdio, stdout carries the protocol and nothing else.
     logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(levelname)s %(message)s")
